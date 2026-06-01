@@ -1,4 +1,4 @@
-# Surface Electrostatic Potential Visualization
+# Surface electrostatic potentials
 
 Data and Jupyter notebook for visualizing surface electrostatic potentials estimated with SURFMAP from PDB protein structures and AlphaFold models.
 
