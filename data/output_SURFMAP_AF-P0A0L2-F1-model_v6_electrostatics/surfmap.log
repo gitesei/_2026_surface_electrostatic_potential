@@ -1,0 +1,25 @@
+2025-12-23 16:52:09 — INFO — surfmap.lib.core.surfmap_from_pdb ........................... SURFACE MAPPING OF THE ELECTROSTATICS PROPERTY
+2025-12-23 16:52:09 — INFO — surfmap.lib.core.surfmap_from_pdb ........................... Step 1: computing a shell around the protein surface
+2025-12-23 16:52:09 — DEBUG — surfmap.tools.compute_shell.run .............................. Convert pdb to xyzr format (expected MSMS input)
+2025-12-23 16:52:09 — DEBUG — surfmap.tools.compute_shell.run .............................. Running MSMS command: /surfmap/surfmap/utils/MSMS/msms -if /home/surfmap/output/shells/AF-P0A0L2-F1-model_v6.xyzr -of /home/surfmap/output/shells/AF-P0A0L2-F1-model_v6
+2025-12-23 16:52:09 — DEBUG — surfmap.tools.compute_shell.run .............................. Convert MSMS .vert file into CSV format
+2025-12-23 16:52:09 — DEBUG — surfmap.tools.compute_shell.run .............................. Convert CSV into PDB format
+2025-12-23 16:52:09 — INFO — surfmap.lib.core.surfmap_from_pdb ........................... Step 2: computing electrostatics potential
+2025-12-23 16:52:09 — DEBUG — surfmap.tools.compute_electrostatics.run .............................. Convert PDB to PQR format
+2025-12-23 16:52:11 — DEBUG — surfmap.tools.compute_electrostatics.run .............................. Running inputgen command: python3 /surfmap/APBS/share/apbs/tools/manip/inputgen.py --method=auto /home/surfmap/output/tmp-elec/AF-P0A0L2-F1-model_v6.pqr
+2025-12-23 16:52:11 — DEBUG — surfmap.tools.compute_electrostatics.run .............................. Editing generated inputgen file: /home/surfmap/output/tmp-elec/AF-P0A0L2-F1-model_v6.in
+2025-12-23 16:52:11 — DEBUG — surfmap.tools.compute_electrostatics.run .............................. Running APBS command: ['/surfmap/APBS/bin/apbs', '/home/surfmap/output/tmp-elec/AF-P0A0L2-F1-model_v6.in']
+2025-12-23 16:52:16 — DEBUG — surfmap.tools.compute_electrostatics.run .............................. Running multivalue command: ['/surfmap/APBS/share/apbs/tools/bin/multivalue', '/home/surfmap/output/shells/AF-P0A0L2-F1-model_v6.csv', '/home/surfmap/output/tmp-elec/AF-P0A0L2-F1-model_v6.pqr.dx', '/home/surfmap/output/tmp-elec/AF-P0A0L2-F1-model_v6.mult']
+2025-12-23 16:52:17 — DEBUG — surfmap.tools.compute_electrostatics.run .............................. Converting CSV to PDB file
+2025-12-23 16:52:17 — DEBUG — surfmap.tools.compute_electrostatics.run .............................. Removing APBS derived log file: /home/surfmap/io.mc
+2025-12-23 16:52:17 — INFO — surfmap.lib.core.surfmap_from_pdb ........................... Step 3: computing the property values and/or assign it to the shell particles
+2025-12-23 16:52:17 — DEBUG — surfmap.tools.SurfmapTools.run_particles_mapping .............................. Get dictionary of the PDB structure from /home/surfmap/input/AF-P0A0L2-F1-model_v6.pdb
+2025-12-23 16:52:17 — DEBUG — surfmap.tools.SurfmapTools.run_particles_mapping .............................. Get dictionary of the shell structure from /home/surfmap/output/tmp-elec/AF-P0A0L2-F1-model_v6_shell.pdb
+2025-12-23 16:52:17 — DEBUG — surfmap.tools.SurfmapTools.run_particles_mapping .............................. Parsing user-given residues to map and generating /home/surfmap/output/AF-P0A0L2-F1-model_v6_residues_sph_coords.out
+2025-12-23 16:52:17 — DEBUG — surfmap.tools.SurfmapTools.run_particles_mapping .............................. Retrieving the center of mass of the pdb structure
+2025-12-23 16:52:18 — INFO — surfmap.lib.core.surfmap_from_pdb ........................... Step 4: computing the 2D sinusoidal projection coordinates of each shell particle
+2025-12-23 16:52:18 — DEBUG — surfmap.lib.core.compute_coords_list .............................. Running the command: Rscript /surfmap/surfmap/scripts/computeCoordList.R -f /home/surfmap/output/AF-P0A0L2-F1-model_v6_electrostatics_partlist.out -s 5 -P sinusoidal -o /home/surfmap/output
+2025-12-23 16:52:18 — INFO — surfmap.lib.core.surfmap_from_pdb ........................... Step 5: dividing the 2D projection into 72x36 cells and smoothing the values
+2025-12-23 16:52:18 — DEBUG — surfmap.lib.core.compute_matrix .............................. Running the command: Rscript /surfmap/surfmap/scripts/computeMatrices.R -i /home/surfmap/output/coord_lists/AF-P0A0L2-F1-model_v6_electrostatics_coord_list.txt -s 5 -P sinusoidal -o /home/surfmap/output --suffix _coord_list.txt
+2025-12-23 16:52:19 — INFO — surfmap.lib.core.surfmap_from_pdb ........................... Step 6: computing the 2D map
+2025-12-23 16:52:19 — DEBUG — surfmap.lib.core.compute_map .............................. Running the command: Rscript /surfmap/surfmap/scripts/computeMaps.R -i /home/surfmap/output/smoothed_matrices/AF-P0A0L2-F1-model_v6_electrostatics_smoothed_matrix.txt --electrostatics -s 5 -p AF-P0A0L2-F1-model_v6 -P sinusoidal -o /home/surfmap/output --suffix _smoothed_matrix.txt -l /home/surfmap/output/AF-P0A0L2-F1-model_v6_residues_sph_coords.out

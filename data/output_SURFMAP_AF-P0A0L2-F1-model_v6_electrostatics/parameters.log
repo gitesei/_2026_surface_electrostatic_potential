@@ -1,0 +1,17 @@
+
+Parameters used to compute the maps:
+- PDB file (-pdb): /home/surfmap/input/AF-P0A0L2-F1-model_v6.pdb
+- Matrix file (-mat): None
+- Projection type (-proj): sinusoidal
+- PQR file: None
+- Name of the property mapped (-ppttomap): electrostatics 
+- Filename of residues to map (-resfile): /home/surfmap/input/AF-P0A0L2-F1-model_v6_residues.txt
+- MSMS radius used for shell computation (-rad): 3.0
+- Unit size of the grid cell (-s): 5
+- Grid resolution: 72*36
+- Max color value: None
+- Map not smoothed (--nosmooth): False
+- Generate png (--png): False
+- Keep intermediary files (--keep): True
+- Output directory (-outdir): /home/surfmap/output
+    
